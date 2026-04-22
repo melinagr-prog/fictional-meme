@@ -1,0 +1,166 @@
+]<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>El Universo</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+      
+</p>
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Universo</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>El Universo</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="planetas.html">Planetas</a>
+        <a href="galaxias.html">Galaxias</a>
+        <a href="estrellas.html">Estrellas</a>
+    </nav>
+</header>
+
+<main>
+
+```
+<section>
+    <h2>Bienvenido</h2>
+    <p>El universo es todo lo que existe: 
+        
+        <p></p>Materia
+        <P></P> Energía
+        <P></P> Espacio 
+        <P></P>Tiempo</p>
+
+    <p>
+        El universo lo es todo. Incluye todo el espacio y toda la materia y energía que contiene.
+        Incluso incluye el tiempo mismo y, por supuesto, te incluye a ti.
+    </p>
+
+    <p>
+        La Tierra y la Luna forman parte del universo, al igual que los demás planetas y sus decenas de lunas.
+        Junto con asteroides y cometas, los planetas orbitan alrededor del Sol.
+    </p>
+
+    <p>
+        El Sol es una de las cientos de miles de millones de estrellas que conforman la Vía Láctea,
+        y la mayoría de estas estrellas tienen sus propios planetas.
+    </p>
+
+    <p>
+        La Vía Láctea es solo una de los miles de millones de galaxias del universo observable;
+        se cree que todas tienen agujeros negros supermasivos en sus centros.
+    </p>
+
+    <img src="galaxias.jpg" alt="Galaxias" width="750">
+</section>
+
+<section>
+    <h2>Materia</h2>
+    <p>
+        La materia es todo aquello que ocupa un lugar en el espacio, posee energía y está sujeto a
+        interacciones y cambios en el tiempo.
+    </p>
+</section>
+
+<section>
+    <h2>Energía</h2>
+    <p>
+        La energía es la capacidad de los cuerpos para realizar un trabajo y producir cambios.
+        Su unidad de medida es el joule (J).
+    </p>
+</section>
+
+<section>
+    <h2>Espacio</h2>
+    <p>
+        El universo es el conjunto total de espacio, tiempo, materia y energía.
+        No tiene un límite conocido y está en constante expansión.
+    </p>
+
+    <p>
+        La teoría más aceptada sobre su origen es el Big Bang, ocurrido hace aproximadamente
+        13,800 millones de años.
+    </p>
+
+    <p>
+        Es estudiado por la astronomía y la física mediante telescopios, satélites y modelos matemáticos.
+    </p>
+</section>
+
+<section>
+    <h2>Tiempo</h2>
+    <p>
+        El tiempo está relacionado con el cambio y el movimiento del universo.
+        Se asocia con procesos que avanzan hacia un mayor nivel de desorden (entropía).
+    </p>
+
+</footer>
+
+</body>
+</html>
+
+</section>
+<h2>
+    <p>
+         <p>Más información en <a href="https://es.wikipedia.org/wiki/Universo" target="_blank">Wikipedia</a></p>
+    </section>
+
+    </p>
+</h2>
+        </p>
+   
+       
+    <footer>
+        <p>El Universo - Melina González Reyes</p>
+    </footer>
+</body>
+</html>
+
+
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
